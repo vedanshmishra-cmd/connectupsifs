@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UPSIFS 2026 — B.TECH - M.TECH CYBER SECURITY PORTAL</title>
+  <meta name="description" content="UPSIFS Retro 8-Bit Arcade Portal — B.Tech-M.Tech Integrated Cyber Security Freshers Class of 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Kalam:wght@300;400;700&family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- GSAP & Three.js Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="game.js" defer></script>
+</head>
+<body class="theme-app">
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-github" viewBox="0 0 24 24">
+      <path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.21.68-.48v-1.68c-2.78.6-3.37-1.19-3.37-1.19-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.53 9.53 0 0 1 12 7.21c.85 0 1.7.11 2.5.34 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.57c0 .27.18.58.69.48A10 10 0 0 0 12 2.2Z"></path>
+    </symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24">
+      <path d="M6.94 8.98H3.71v10.31h3.23V8.98ZM5.33 4a1.87 1.87 0 1 0 0 3.74A1.87 1.87 0 0 0 5.33 4Zm13.96 9.42c0-3.1-1.65-4.54-3.86-4.54a3.32 3.32 0 0 0-3 1.65h-.04V8.98H9.3v10.31h3.22v-5.1c0-1.35.25-2.65 1.92-2.65 1.65 0 1.67 1.54 1.67 2.73v5.02h3.22l-.04-5.87Z"></path>
+    </symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24">
+      <path d="M7.6 3h8.8A4.6 4.6 0 0 1 21 7.6v8.8a4.6 4.6 0 0 1-4.6 4.6H7.6A4.6 4.6 0 0 1 3 16.4V7.6A4.6 4.6 0 0 1 7.6 3Zm0 2A2.6 2.6 0 0 0 5 7.6v8.8A2.6 2.6 0 0 0 7.6 19h8.8a2.6 2.6 0 0 0 2.6-2.6V7.6A2.6 2.6 0 0 0 16.4 5H7.6Zm4.4 3.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6Zm0 2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Zm4.08-2.92a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Z"></path>
+    </symbol>
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+      <path d="M12.04 3a8.77 8.77 0 0 0-7.55 13.24L3.5 21l4.87-1.25A8.73 8.73 0 0 0 12.04 20.5 8.75 8.75 0 1 0 12.04 3Zm0 2a6.75 6.75 0 0 1 0 13.5 6.68 6.68 0 0 1-3.22-.82l-.35-.19-2.12.55.43-2.08-.23-.36A6.75 6.75 0 0 1 12.04 5Zm-2.3 3.53c-.15 0-.38.05-.58.27-.2.22-.76.74-.76 1.8s.78 2.1.89 2.24c.11.15 1.5 2.4 3.72 3.27 1.84.73 2.22.58 2.62.54.4-.04 1.3-.53 1.48-1.04.18-.5.18-.94.13-1.04-.05-.09-.2-.15-.42-.26-.22-.11-1.3-.64-1.5-.71-.2-.08-.35-.11-.5.11-.15.22-.57.71-.7.86-.13.15-.26.17-.48.06-.22-.11-.93-.34-1.77-1.09-.65-.58-1.1-1.3-1.22-1.52-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.08-.15.04-.28-.02-.39-.05-.11-.49-1.18-.68-1.62-.18-.42-.36-.43-.5-.44h-.37Z"></path>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <path d="M12 12.2a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Zm0 2c-4.4 0-7.4 2.12-7.4 4.7V20h14.8v-1.1c0-2.58-3-4.7-7.4-4.7Z"></path>
+    </symbol>
+  </svg>
+
+  <!-- ═══════════════ 8-BIT HEADER BAR ═══════════════ -->
+  <header class="arcade-header">
+    <div class="header-left">
+      <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle-input">
+      <label for="sidebar-toggle" class="sidebar-backdrop" aria-label="Close Menu"></label>
+      <label for="sidebar-toggle" class="sidebar-handle" aria-label="Toggle Menu">≡ MENU</label>
+      <div class="logo-text">UPSIFS 2026</div>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">HOME</button>
+      <button class="nav-btn" data-tab="about" onclick="switchTab('about')">GUIDE</button>
+      <button class="nav-btn" data-tab="hostel" onclick="switchTab('hostel')">HOSTEL</button>
+      <button class="nav-btn" data-tab="resources" onclick="switchTab('resources')">RESOURCES</button>
+      <button class="nav-btn" data-tab="seniors" onclick="switchTab('seniors')">SENIORS</button>
+      <button class="nav-btn" data-tab="gallery" onclick="switchTab('gallery')">GALLERY</button>
+      <button class="nav-btn" data-tab="devs" onclick="switchTab('devs')">DEVS</button>
+    </nav>
+    <a href="https://www.reddit.com/r/upsifs/" target="_blank" rel="noopener noreferrer" class="btn-buy-pass">
+      r/upsifs
+    </a>
+  </header>
+
+  <!-- ═══════════════ SIDEBAR MENU ═══════════════ -->
+  <aside class="sidebar" id="main-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title-row">
+        <span class="sidebar-brand">PAUSE MENU</span>
+        <button class="sidebar-close-btn" type="button" onclick="closeSidebar()" aria-label="Close Menu">×</button>
+      </div>
+      <span class="sidebar-version">B.TECH-M.TECH CYBER SEC 2026</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">
+        <span class="sidebar-section-title">// NAVIGATION</span>
+        <ul>
+          <li><a href="#" class="active" onclick="switchTab('home'); closeSidebar();">▶ HOME</a></li>
+          <li><a href="#about" onclick="switchTab('about'); closeSidebar();">▶ BASIC INFO GUIDE</a></li>
+          <li><a href="#hostel" onclick="switchTab('hostel'); closeSidebar();">▶ HOSTEL LIFE</a></li>
+          <li><a href="#resources" onclick="switchTab('resources'); closeSidebar();">▶ academic resources</a></li>
+          <li><a href="#gallery" onclick="switchTab('gallery'); switchGalleryView('college'); closeSidebar();">▶ 🏛️ CAMPUS GALLERY</a></li>
+          <li><a href="#seniors" onclick="switchTab('seniors'); closeSidebar();">▶ 🧑‍💻 connect with seniors</a></li>
+          <li><a href="#devs" onclick="switchTab('devs'); closeSidebar();">▶ BUILT BY SENIORS OF BTECH SECOND YEAR</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- ═══ UI Style Selector ═══ -->
+      <div class="sidebar-section">
+        <span class="sidebar-section-title">// UI STYLE</span>
+        <ul>
+          <li><button class="theme-option active" type="button" data-theme-option="classic" onclick="selectArcadeTheme('classic'); closeSidebar();">▶ CLASSIC UPSIFS UI</button></li>
+          <li><button class="theme-option" type="button" data-theme-option="app" onclick="selectArcadeTheme('app'); closeSidebar();">▶ SOFT APP UI</button></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- ═══ Site Font Selector ═══ -->
+      <div class="sidebar-section">
+        <span class="sidebar-section-title">// SITE FONT</span>
+        <label class="site-font-control" for="site-font-select">
+          <span>Choose font</span>
+          <select id="site-font-select" onchange="setSiteFont(this.value)" aria-label="Change site font">
+            <option value="default">Current default</option>
+            <option value="outfit">Outfit</option>
+            <option value="inter">Inter</option>
+            <option value="kalam">Kalam</option>
+            <option value="caveat">Caveat</option>
+            <option value="pixel">Pixel</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- ═══ Connect with Batchmates ═══ -->
+      <div class="sidebar-section">
+        <span class="sidebar-section-title">// BATCHMATE COMMUNITY</span>
+        <ul>
+          <li>
+            <a href="https://www.reddit.com/r/upsifs/" target="_blank" rel="noopener noreferrer" class="social-link">
+              <span class="social-icon">👾</span>
+              r/upsifs — REDDIT ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- ═══ Seniors Connect Tab ═══ -->
+      <div class="sidebar-section">
+        <span class="sidebar-section-title">// SENIOR NETWORK</span>
+        <ul>
+          <li>
+            <a href="#seniors" onclick="closeSidebar(); switchTab('seniors');">
+              <span class="social-icon">🧑‍💻</span>
+              connect with seniors
+            </a>
+          </li>
+          <li>
+            <a href="https://forms.gle/1evMkgELcSNHQzcr5" target="_blank" rel="noopener noreferrer">
+              <span class="social-icon">📝</span>
+              JUNIOR PROFILE FORM
+            </a>
+          </li>
+          <li>
+            <button class="add-photo-btn" onclick="closeSidebar(); openUploadModal();">
+              <span class="social-icon">➕</span>
+              ADD STUDENT PHOTO
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="blink">●</span> B.TECH-M.TECH CYBER SEC // UPSIFS 2026
+    </div>
+  </aside>
+
+  <!-- ═══ FLOATING HELPER + EVENTS + MUSIC ═══ -->
+  <div class="campus-helper-widget" aria-label="Campus helper">
+    <button class="campus-helper-bot" type="button" onclick="toggleCampusHelperGuide()" aria-label="Campus helper bot">
+      <span class="helper-plush" aria-hidden="true">
+        <span class="plush-head">
+          <span class="plush-face">
+            <span class="plush-eye plush-eye-left"></span>
+            <span class="plush-eye plush-eye-right"></span>
+            <span class="plush-beak"></span>
+          </span>
+        </span>
+        <span class="plush-body"></span>
+        <span class="plush-wing plush-wing-left"></span>
+        <span class="plush-wing plush-wing-right"></span>
+        <span class="plush-foot plush-foot-left"></span>
+        <span class="plush-foot plush-foot-right"></span>
+      </span>
+    </button>
+    <div class="campus-helper-bubble collapsed" id="campus-helper-bubble">
+      <span class="helper-mini-text">need help? tap me.</span>
+      <div class="helper-full-guide">
+        <strong>hey fresher, quick guide.</strong>
+        <p><b>guide</b> has routes, Wi-Fi, campus basics and the where-is-what map.</p>
+        <p><b>hostel</b> has mess timings, menu, laundry, printouts, eateries and daily needs.</p>
+        <p><b>resources</b> has notes, Drive folders, academic calendar and course map.</p>
+        <p><b>seniors</b> opens verified senior contacts first. Batchmates are below it.</p>
+        <div class="helper-form-links" aria-label="Useful forms">
+          <a href="https://forms.gle/WurEYQVuinQKqtBP9" target="_blank" rel="noopener noreferrer">contribute info</a>
+          <a href="https://forms.gle/1evMkgELcSNHQzcr5" target="_blank" rel="noopener noreferrer">junior profile</a>
+          <a href="https://forms.gle/dDi8wxwUQkHSnrKE8" target="_blank" rel="noopener noreferrer">senior profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FIXED EVENTS WIDGET (BOTTOM RIGHT) ═══ -->
+  <div class="events-widget" id="events-widget" aria-label="Upcoming events">
+    <button class="events-widget-toggle" id="events-widget-toggle" onclick="toggleEventsWidget()" aria-expanded="false" aria-controls="events-widget-panel">
+      <span class="events-bell">📅</span> EVENTS
+      <span class="events-dot-pulse"></span>
+    </button>
+    <div class="events-widget-panel" id="events-widget-panel" hidden>
+      <div class="events-panel-head">
+        <span>UPCOMING EVENTS</span>
+        <button class="events-close-btn" onclick="toggleEventsWidget()" aria-label="Close events">×</button>
+      </div>
+      <ul class="events-list" id="events-list-dynamic"></ul>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MAIN ARCADE STAGE ═══════════════ -->
+  <main class="arcade-stage">
+    <div class="theme-quote-layer" aria-hidden="true">
+      <div class="theme-quote-card theme-quote-f1">
+        <span class="quote-kicker">UPSIFS NOTEBOOK</span>
+        <span class="quote-line quote-line-f1 q1">notes: keep it useful.</span>
+        <span class="quote-line quote-line-f1 q2">gallery: save the campus bits.</span>
+        <span class="quote-line quote-line-f1 q3">seniors: ask nicely.</span>
+        <span class="quote-line quote-line-f1 q4">resources: upload clean files.</span>
+        <span class="quote-line quote-line-f1 q5">batch: share what helps.</span>
+        <span class="quote-line quote-line-f1 q6">freshers: start here.</span>
+        <span class="quote-line quote-line-f1 q7">upsifs: made by students.</span>
+      </div>
+      <div class="theme-quote-card theme-quote-pokemon">
+        <span class="quote-kicker">CAMPUS LOG</span>
+        <span class="quote-line quote-line-pokemon p1">library, auditorium, labs.</span>
+        <span class="quote-line quote-line-pokemon p2">hostels, roads, sunsets.</span>
+        <span class="quote-line quote-line-pokemon p3">one small hub for the batch.</span>
+        <span class="quote-line quote-line-pokemon p4">built with love and zest.</span>
+        <span class="quote-line quote-line-pokemon p5">a helpful senior appeared.</span>
+        <span class="quote-line quote-line-pokemon p6">leave something better for the next person.</span>
+      </div>
+    </div>
+    
+    <!-- ═══ TAB 1: HOME (FRESHERS WELCOME) ═══ -->
+    <div class="tab-content active" id="tab-home">
+      <div class="home-title-sketch" data-shape="0" aria-label="Home headline">
+        <h1 class="stage-title" id="home-title">WELCOME FRESHERS</h1>
+        <svg class="title-oval" viewBox="0 0 1000 310" preserveAspectRatio="none" aria-hidden="true">
+          <ellipse cx="500" cy="155" rx="462" ry="118"></ellipse>
+        </svg>
+        <span class="title-pencil" aria-hidden="true">✎</span>
+      </div>
+      <div class="master-search" role="search">
+        <label class="master-search-label" for="master-search-input">search everything</label>
+        <input id="master-search-input" type="search" placeholder="hostel, fees, seniors, notes..." autocomplete="off">
+        <div class="master-search-results" id="master-search-results" role="listbox" hidden></div>
+      </div>
+      <p class="stage-subtitle" id="home-subtitle">CLASS OF 2026 · PLAYER 1 READY?</p>
+
+      <div class="pixel-starburst">✳ ✳ ✳</div>
+
+      <div class="lineup-grid">
+        <div class="lineup-tier tier-2">
+          <p class="welcome-sub">
+            built by seniors of btech second year with love <span aria-label="love">❤️</span>
+          </p>
+        </div>
+
+        <div class="pixel-starburst">✳ ✳ ✳</div>
+
+        <div class="lineup-tier tier-3">
+          <div class="quick-action-row">
+            <button class="arcade-card-btn" id="home-resources-btn" onclick="switchTab('resources')">
+              academic resources
+            </button>
+            <button class="arcade-card-btn" id="home-gallery-btn" onclick="switchTab('gallery'); switchGalleryView('college');">
+              college gallery
+            </button>
+            <a href="https://forms.gle/1evMkgELcSNHQzcr5" target="_blank" rel="noopener noreferrer" class="arcade-card-btn highlight" id="home-community-btn">
+              JUNIOR PROFILE SUBMISSION
+            </a>
+            <button class="arcade-card-btn" id="home-seniors-btn" onclick="switchTab('seniors')">
+              connect with seniors
+            </button>
+            <button class="arcade-card-btn feedback-link" id="home-profile-btn" onclick="openJuniorProfiles()">
+              📝 ADD / UPDATE PROFILE
+            </button>
+            <button class="arcade-card-btn feedback-link" id="home-feedback-btn" onclick="openJuniorCommunity()">
+              FEEDBACK ↗
+            </button>
+          </div>
+        </div>
+
+        <section class="junior-community-panel" id="junior-community-panel" aria-label="Junior community feedback">
+          <div class="junior-paper-head">
+            <span class="board-kicker">JUNIOR COMMUNITY</span>
+            <button type="button" class="senior-form-toggle" onclick="closeJuniorCommunity()">CLOSE ✕</button>
+          </div>
+          <form class="junior-feedback-form" id="junior-feedback-form">
+            <label>
+              YOUR NAME
+              <input type="text" id="junior-feedback-name" placeholder="write your name" required>
+            </label>
+            <label>
+              YOUR NOTE
+              <textarea id="junior-feedback-message" placeholder="leave a tiny note for the batch..." required></textarea>
+            </label>
+            <button type="submit" class="submit-btn">PRINT NOTE</button>
+          </form>
+          <div class="junior-notes-wall" id="junior-notes-wall" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ═══ TAB 2: BASIC INFO GUIDE ═══ -->
+    <div class="tab-content" id="tab-about">
+      <div class="tab-top-bar">
+        <button class="btn-back-home" onclick="switchTab('home')">
+          ← back home
+        </button>
+      </div>
+
+      <h1 class="stage-title" id="about-title">Basic Info Guide</h1>
+      <p class="stage-subtitle">UTTAR PRADESH STATE INSTITUTE OF FORENSIC SCIENCES · FRESHERS START HERE</p>
+
+      <div class="pixel-starburst">✳ ✳ ✳</div>
+
+      <div class="about-card-box">
+        <div class="about-card-main">
+          <p class="about-text">
+            UPSIFS is a state forensic sciences institute focused on cyber security, digital evidence investigation, and forensic science engineering.
+          </p>
+          <div class="about-stats-list">
+            <div class="stat-row"><span class="s-key">Location</span> <span class="s-val">Lucknow, Uttar Pradesh</span></div>
+            <div class="stat-row"><span class="s-key">Programs</span> <span class="s-val green-text">Integrated B.Tech - M.Tech Cyber Security · B.Tech Cyber Security · B.Sc. LL.B. (Hons.)</span></div>
+            <div class="stat-row"><span class="s-key">Status</span> <span class="s-val green-text">Semesters 1-10 active & ready</span></div>
+          </div>
+        </div>
+        <div class="about-link-box" aria-label="Quick page links">
+          <a class="mini-page-link primary" href="https://maps.app.goo.gl/KJpaieTsZNynLBDn9" target="_blank" rel="noopener noreferrer">Maps</a>
+          <a class="mini-page-link" href="https://www.reddit.com/r/upsifs/" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a class="mini-page-link" href="#resources" onclick="switchTab('resources')">Resources</a>
+          <a class="mini-page-link" href="#seniors" onclick="switchTab('seniors')">Seniors</a>
+          <a class="mini-page-link" href="#gallery" onclick="switchTab('gallery'); switchGalleryView('college');">Gallery</a>
+          <a class="mini-page-link" href="https://forms.gle/WurEYQVuinQKqtBP9" target="_blank" rel="noopener noreferrer">Contribute</a>
+        </div>
+      </div>
+
+      <section class="guide-panel reach-campus-panel" aria-labelledby="reach-campus-title">
+        <div class="guide-heading">
+          <span class="guide-kicker">Campus Route</span>
+          <h2 id="reach-campus-title">How to Reach Campus</h2>
+          <p>Use the maps link for live directions, then pick the route that fits your luggage and budget.</p>
+        </div>
+        <div class="reach-campus-grid">
+          <article class="reach-card featured">
+            <span>Maps</span>
+            <strong>UPSIFS Campus Location</strong>
+            <p>Open the pinned campus location directly in Google Maps.</p>
+            <a href="https://maps.app.goo.gl/KJpaieTsZNynLBDn9" target="_blank" rel="noopener noreferrer">Open Maps ↗</a>
+          </article>
+          <article class="reach-card">
+            <span>From Charbagh Railway Station</span>
+            <strong>Direct Auto</strong>
+            <p>Usually around ₹200-300 for campus.</p>
+          </article>
+          <article class="reach-card">
+            <span>From Charbagh Railway Station</span>
+            <strong>Direct Cab</strong>
+            <p>Usually around ₹400-500 for campus.</p>
+          </article>
+          <article class="reach-card">
+            <span>Cab Facilities</span>
+            <strong>Available till College</strong>
+            <p>Uber and Rapido as of now.</p>
+          </article>
+          <article class="reach-card">
+            <span>Via Metro</span>
+            <strong>Metro Route</strong>
+            <p>Use the nearest convenient station, then take an auto/cab toward Daroga Kheda / UPSIFS.</p>
+          </article>
+          <article class="reach-card wide">
+            <span>Via City Bus</span>
+            <strong>Till Sarojini Nagar</strong>
+            <p>Get down near Scooter India Chauraha, then take an auto to Daroga Kheda. You may need to cross to the other side and walk about 50m to see the college direction board.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="guide-panel campus-facilities-panel" aria-labelledby="campus-facilities-title">
+        <div class="guide-heading">
+          <span class="guide-kicker">Campus Basics</span>
+          <h2 id="campus-facilities-title">Campus Facilities</h2>
+        </div>
+        <div class="reach-campus-grid">
+          <article class="reach-card">
+            <span>Bank</span>
+            <strong>PNB Bank</strong>
+            <p>Bank facility available on campus.</p>
+          </article>
+          <article class="reach-card">
+            <span>Nearby ATM</span>
+            <strong>Canara Bank ATM</strong>
+            <p>Available near the Lucknow-Kanpur Highway.</p>
+          </article>
+          <article class="reach-card">
+            <span>Cafeteria</span>
+            <strong>Kovalam</strong>
+            <p>Cafeteria facility available on campus.</p>
+          </article>
+          <article class="reach-card">
+            <span>Stationery Items</span>
+            <strong>Aayushi Stationery</strong>
+            <p>Goated affordable & student-friendly price for all stationery items.</p>
+            <a href="tel:+919838827855">📞 +91 98388 27855</a>
+            <a href="https://maps.app.goo.gl/em7U3M3fPLaLGFqm7" target="_blank" rel="noopener noreferrer">📍 Location</a>
+          </article>
+          <article class="reach-card">
+            <span>Printouts & Xerox</span>
+            <strong>Adhikari Stationery</strong>
+            <p>Great for printouts, document printing & xerox.</p>
+            <a href="tel:+918858969751">📞 +91 88589 69751</a>
+            <a href="https://maps.app.goo.gl/EoNahWPpm5AFGULz5" target="_blank" rel="noopener noreferrer">📍 Location</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="guide-panel wifi-panel" aria-labelledby="wifi-title">
+        <div class="guide-heading">
+          <span class="guide-kicker">Campus Access</span>
+          <h2 id="wifi-title">Wi-Fi Access</h2>
+          <p>Enter enrollment number or access code to view campus Wi-Fi passwords.</p>
+        </div>
+        <form class="wifi-access-form" id="wifi-access-form">
+          <label for="wifi-access-code">Enrollment / access code</label>
+          <div class="wifi-access-row">
+            <input type="text" id="wifi-access-code" autocomplete="off" placeholder="ENTER CODE" required>
+            <button class="guide-action-btn wifi-unlock-btn" type="submit">Unlock</button>
+          </div>
+          <p class="wifi-access-status" id="wifi-access-status" aria-live="polite"></p>
+        </form>
+        <div class="wifi-card-grid locked" id="wifi-card-grid">
+          <div class="wifi-card">
+            <span>Academic Block</span>
+            <strong>UPSIFS_Wi-Fi</strong>
+            <code data-wifi-password-key="academic">••••••••••</code>
+          </div>
+          <div class="wifi-card">
+            <span>Hostel</span>
+            <strong>UPSIFS_HOSTEL</strong>
+            <code data-wifi-password-key="hostel">••••••••••</code>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-panel" aria-labelledby="pre-college-title">
+        <div class="guide-heading">
+          <span class="guide-kicker">Before Campus</span>
+          <h2 id="pre-college-title">Pre-College Resources</h2>
+        </div>
+        <div class="precollege-coming-soon">
+          <strong>Coming soon</strong>
+          <p>Resources will be added here shortly.</p>
+        </div>
+      </section>
+
+      <section class="guide-panel" aria-labelledby="courses-title">
+        <div class="guide-heading">
+          <span class="guide-kicker">Program Map</span>
+          <h2 id="courses-title">Cyber Security Track</h2>
+          <p>A practical map for the B.Tech - M.Tech Cyber Security journey: coding, systems, networks, security, and digital forensics.</p>
+        </div>
+
+        <div class="cyber-track-hero" aria-label="Cyber security track overview">
+          <div class="cyber-track-copy">
+            <span class="cyber-pill">Freshers Path</span>
+            <h3>Start with fundamentals, then build toward labs, networks, and real investigations.</h3>
+            <p>Think of it like a senior's roadmap: first get comfortable with code and Linux, then move into networks, logs, web security, crypto, and evidence handling.</p>
+          </div>
+          <div class="cyber-terminal-card" aria-label="Cyber command prompt">
+            <span>upsifs@cyber:~$</span>
+            <code>practice --daily --legal --hands-on</code>
+          </div>
+        </div>
+
+        <div class="cyber-lane-grid" aria-label="Cyber security learning lanes">
+          <article class="cyber-lane-card">
+            <span>01</span>
+            <strong>Programming Base</strong>
+            <p>C/C++, Python, DSA, DBMS, and OS help you understand tools instead of only clicking buttons.</p>
+          </article>
+          <article class="cyber-lane-card">
+            <span>02</span>
+            <strong>Systems & Networks</strong>
+            <p>Linux basics, computer organization, packet flow, ports, services, and logs become your daily investigation kit.</p>
+          </article>
+          <article class="cyber-lane-card">
+            <span>03</span>
+            <strong>Security Core</strong>
+            <p>Cyber security basics, cryptography, network security, application security, and cloud concepts shape the main track.</p>
+          </article>
+          <article class="cyber-lane-card">
+            <span>04</span>
+            <strong>Forensic Context</strong>
+            <p>Digital evidence, cyber law, chain of custody, and forensic science connect technical skill with responsible practice.</p>
+          </article>
+        </div>
+
+        <div class="cyber-starter-strip" aria-label="First year cyber starter checklist">
+          <span>First year focus</span>
+          <ul>
+            <li>Practice one programming problem daily.</li>
+            <li>Learn Linux terminal basics, users, paths, and file permissions.</li>
+            <li>Make a tiny networking notebook: IP, DNS, ports, HTTP, TCP/UDP, logs.</li>
+            <li>Keep all cyber practice ethical, legal, and permission-based.</li>
+          </ul>
+        </div>
+
+        <div class="course-controls" aria-label="Course filters">
+          <label>
+            Semester
+            <select id="course-semester-filter">
+              <option value="all">All semesters</option>
+              <option value="Sem-1" selected>Sem-1</option>
+              <option value="Sem-2">Sem-2</option>
+              <option value="Sem-3">Sem-3</option>
+              <option value="Sem-4">Sem-4</option>
+              <option value="Sem-5">Sem-5</option>
+              <option value="Sem-6">Sem-6</option>
+            </select>
+          </label>
+          <label>
+            Search
+            <input id="course-search" type="search" placeholder="course, code, lab...">
+          </label>
+        </div>
+        <div class="guide-table-wrap">
+          <table class="guide-table course-table">
+            <thead>
+              <tr>
+                <th>Semester</th>
+                <th>Code</th>
+                <th>Course</th>
+                <th>Credit</th>
+                <th>View</th>
+              </tr>
+            </thead>
+            <tbody id="course-table-body"></tbody>
+          </table>
+        </div>
+        <p class="guide-empty" id="course-empty" hidden>No course found for this filter.</p>
+      </section>
+    </div>
+
+    <!-- ═══ TAB 3: HOSTEL LIFE ═══ -->
+    <div class="tab-content" id="tab-hostel">
+      <div class="tab-top-bar">
+        <button class="btn-back-home" onclick="switchTab('home')">
+          ← back home
+        </button>
+      </div>
+
+      <h1 class="stage-title">Hostel Life</h1>
+      <p class="stage-subtitle">MESS MENU · STAY BASICS · DAILY CAMPUS LIVING</p>
+
+      <section class="guide-panel hostel-panel" aria-labelledby="hostel-title">
+        <div class="guide-heading">
+          <span class="guide-kicker">Campus Living</span>
+          <h2 id="hostel-title">Hostel Life</h2>
+          <p>Food, stay, daily essentials, and hostel-side updates for freshers.</p>
+        </div>
+        <div class="hostel-info-grid">
+          <div class="hostel-info-card">
+            <span>Mess Location</span>
+            <strong>Main Boys and Girls Hostel</strong>
+            <div class="hostel-distance-list">
+              <p><b>Main Boys Hostel</b> around 200-300m from Academic Block.</p>
+              <p><b>Main Girls Hostel</b> around 100m from Academic Block.</p>
+            </div>
+          </div>
+          <div class="hostel-info-card mess-price-card">
+            <span>Mess</span>
+            <strong>Sunshine Hospitality</strong>
+            <div class="mess-price-list" aria-label="Mess rates">
+              <div class="mess-price-row">
+                <span class="price-badge">Rs.45</span>
+                <p>Breakfast/Snacks</p>
+              </div>
+              <div class="mess-price-row">
+                <span class="price-badge">Rs.80</span>
+                <p>Lunch/Dinner</p>
+              </div>
+            </div>
+          </div>
+          <div class="guide-heading mess-heading">
+            <span class="guide-kicker">Hostel Food</span>
+            <h3 id="mess-menu-title">August Mess Menu</h3>
+            <button class="guide-action-btn mess-toggle-btn" type="button" id="mess-menu-toggle" aria-expanded="false" aria-controls="mess-menu-wrap">
+              Show Mess Menu
+            </button>
+          </div>
+          <div class="mess-timing-strip" aria-label="Mess timings">
+            <span><b>Breakfast</b> 8:00-9:30 AM</span>
+            <span><b>Lunch</b> 12:30-2:00 PM</span>
+            <span><b>Evening Snacks</b> 5:00-6:00 PM</span>
+            <span><b>Dinner</b> 8:00-9:30 PM</span>
+          </div>
+          <div class="guide-table-wrap mess-menu-wrap" id="mess-menu-wrap" hidden>
+            <table class="guide-table mess-table">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Breakfast</th>
+                  <th>Lunch</th>
+                  <th>Snacks</th>
+                  <th>Dinner</th>
+                </tr>
+              </thead>
+              <tbody id="mess-menu-body"></tbody>
+            </table>
+          </div>
+          <div class="hostel-info-card">
+            <span>Boys Hostel Issues</span>
+            <strong>Contact Points</strong>
+            <div class="hostel-contact-list">
+              <p><b>Representative:</b> Aditya Pandey</p>
+              <p><b>Caretakers:</b> Ranjit, Prakash <small>(a bit more on the friendly side)</small></p>
+              <p><b>Warden:</b> Abhishek Sir</p>
+            </div>
+          </div>
+          <div class="hostel-info-card">
+            <span>Girls Hostel</span>
+            <strong>Hostel Update</strong>
+            <p>Girls hostel contacts will be updated soon.</p>
+          </div>
+          <div class="hostel-info-card">
+            <span>Laundry & Services</span>
+            <strong>Laundry & Dry Cleaning</strong>
+            <div class="hostel-contact-list">
+              <p><b>Raju Laundry:</b> <a href="tel:+919794120725">+91 97941 20725</a> · <a href="https://maps.app.goo.gl/iXi6RvAqmEmg3UcH9" target="_blank" rel="noopener noreferrer">📍 Location</a></p>
+              <p><b>Tumble Dry:</b> Sarojini Nagar · <a href="https://maps.app.goo.gl/bhQRoFtGmnZtd58M8" target="_blank" rel="noopener noreferrer">📍 Location</a></p>
+            </div>
+          </div>
+          <div class="hostel-info-card">
+            <span>Stationery & Printing</span>
+            <strong>Stationery & Printouts</strong>
+            <div class="hostel-contact-list">
+              <p><b>Aayushi Stationery:</b> <a href="tel:+919838827855">+91 98388 27855</a> · <a href="https://maps.app.goo.gl/em7U3M3fPLaLGFqm7" target="_blank" rel="noopener noreferrer">📍 Location</a><br><small>Goated affordable & student-friendly price for all stationery items.</small></p>
+              <p><b>Adhikari Stationery:</b> <a href="tel:+918858969751">+91 88589 69751</a> · <a href="https://maps.app.goo.gl/EoNahWPpm5AFGULz5" target="_blank" rel="noopener noreferrer">📍 Location</a><br><small>Great for printouts, prints & xerox.</small></p>
+            </div>
+          </div>
+          <div class="hostel-info-card">
+            <span>Quick Commerce</span>
+            <strong>Campus Deliveries</strong>
+            <div class="hostel-contact-list">
+              <p><b>Blinkit:</b> Delivers up to campus gate / location point</p>
+              <p><a href="https://maps.app.goo.gl/BVpAbiVyVa47JKjT8" target="_blank" rel="noopener noreferrer">📍 Delivery Point</a> <small>(Request them to deliver till UPSIFS)</small></p>
+            </div>
+          </div>
+          <div class="hostel-info-card">
+            <span>Nearby Food</span>
+            <strong>Nearby Eateries & Food Spots</strong>
+            <div class="hostel-contact-list">
+              <p><b>Moradabadi Biryani Point:</b> <a href="https://maps.app.goo.gl/Zi1bmDBiPZ7DBZrj6" target="_blank" rel="noopener noreferrer">📍 Daroga Kheda</a><br><small>~1 km from campus · Quick & affordable biryani right nearby.</small></p>
+              <p><b>Singh's Sweets and Bakers:</b> <a href="https://maps.app.goo.gl/n7NSFV163BPzY3Ab8" target="_blank" rel="noopener noreferrer">📍 Gauri Bazar</a><br><small>Aloo tikki chaat is a must-try here, and the sweets are good too.</small></p>
+              <p><b>Foodie Pizza:</b> <a href="https://share.google/CtwZEezmcyhFhty6P" target="_blank" rel="noopener noreferrer">📍 Location</a><br><small>Nearby pizza option for quick cravings.</small></p>
+              <p><b>Moniginis Bakery:</b> <a href="https://maps.app.goo.gl/RSVibXKueg7P2jCEA" target="_blank" rel="noopener noreferrer">📍 Sarojini Nagar</a><br><small>~4 km from campus · Famous for patties, cakes & bakery items.</small></p>
+              <p><small>(Note: Nearby spots offer basic quick options; city eateries are further away.)</small></p>
+            </div>
+          </div>
+          <div class="hostel-info-card">
+            <span>Daily Essentials</span>
+            <strong>Eggs & Daily Needs</strong>
+            <div class="hostel-contact-list">
+              <p><b>Egg Shop (Daroga Kheda):</b> <a href="https://maps.app.goo.gl/RKgpDwbu1q1QQwVG9" target="_blank" rel="noopener noreferrer">📍 Location</a><br><small>~1 km from campus · For eggs and daily grocery essentials.</small></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── Lucknow Special Spots ─── -->
+        <div class="guide-heading" style="margin-top:1.5rem">
+          <span class="guide-kicker">Explore Lucknow</span>
+          <h3 id="lko-spots-title">Lucknow Must-Visit Spots 🏛️</h3>
+          <p>Best spots to explore when you get a break from campus.</p>
+        </div>
+        <div class="lucknow-spots-grid">
+          <div class="hostel-info-card">
+            <span>🍢 Food Iconic</span>
+            <strong>Tunday Kababi, Aminabad</strong>
+            <div class="hostel-contact-list">
+              <p>The legendary Aminabad galouti kabab spot of Lucknow. Must-try at least once.</p>
+              <p><a href="https://maps.app.goo.gl/uBgbHY6j6oKoY5bLA" target="_blank" rel="noopener noreferrer">📍 Aminabad (Original)</a> · <small>~14 km · 30–40 min</small></p>
+            </div>
+          </div>
+          <div class="hostel-info-card">
+            <span>🛍️ Shopping</span>
+            <strong>LuLu Mall</strong>
+            <div class="hostel-contact-list">
+              <p>Biggest mall in Lucknow — food court, shopping, cinema & more on Shaheed Path.</p>
+              <p><a href="https://maps.app.goo.gl/jHMkKsW93UzZVW2Q6" target="_blank" rel="noopener noreferrer">📍 Golf City, Shaheed Path</a></p>
+              <p><small>~22 km from campus · ~40–50 min by cab</small></p>
+            </div>
+          </div>
+          <div class="hostel-info-card">
+            <span>🕌 Heritage</span>
+            <strong>Bara Imambara</strong>
+            <div class="hostel-contact-list">
+              <p>Iconic Lucknow monument — Bhool Bhulaiya maze, stepwell & stunning Mughal architecture.</p>
+              <p><a href="https://maps.app.goo.gl/oi7BLf5qASDXpbmFA" target="_blank" rel="noopener noreferrer">📍 Hussainabad, Old Lucknow</a></p>
+              <p><small>~12–15 km from campus · ~30–40 min</small></p>
+            </div>
+          </div>
+          <div class="hostel-info-card">
+            <span>🚶 Hangout</span>
+            <strong>Hazratganj</strong>
+            <div class="hostel-contact-list">
+              <p>Heart of Lucknow — boulevards, heritage eateries, chaat, shopping & Ganjing culture.</p>
+              <p><a href="https://maps.app.goo.gl/fVUkiMT3Gz4fhzCXA" target="_blank" rel="noopener noreferrer">📍 Hazratganj Market</a></p>
+              <p><small>~11 km from campus · ~25–35 min</small></p>
+            </div>
+          </div>
+          <div class="hostel-info-card">
+            <span>🛒 Old Market</span>
+            <strong>Chowk (Old City)</strong>
+            <div class="hostel-contact-list">
+              <p>Authentic old market — Chikan embroidery, street food, malai makhan & galouti kabab stalls.</p>
+              <p><a href="https://maps.app.goo.gl/ySFAEDcSsAfpBNFv5" target="_blank" rel="noopener noreferrer">📍 Chowk Market</a></p>
+              <p><small>~13 km from campus · ~35–45 min</small></p>
+            </div>
+          </div>
+          <div class="hostel-info-card">
+            <span>🌟 Park</span>
+            <strong>Ambedkar Memorial Park</strong>
+            <div class="hostel-contact-list">
+              <p>Grand red sandstone park — huge, serene and gorgeous at dusk. Great for a peaceful walk.</p>
+              <p><a href="https://maps.app.goo.gl/VqXrYwHW8xz7KMKX7" target="_blank" rel="noopener noreferrer">📍 Gomti Nagar</a></p>
+              <p><small>~14 km from campus · ~30–40 min</small></p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- ═══ TAB 4: ACADEMIC RESOURCES (MULTI-SEMESTER SEM 1 TO SEM 10) ═══ -->
+    <div class="tab-content" id="tab-resources">
+      <div class="tab-top-bar">
+        <button class="btn-back-home" onclick="switchTab('home')">
+          ← back home
+        </button>
+      </div>
+
+      <h1 class="stage-title" id="resources-title">academic resources</h1>
+      <p class="stage-subtitle" id="resources-subtitle">2025-2026 Academic Resource Archive</p>
+
+      <div class="pixel-starburst">✳ ✳ ✳</div>
+
+      <!-- ══ Academic Calendar Block (Odd & Even Semesters) ══ -->
+      <div class="resource-block academic-calendar-card">
+        <div class="calendar-card-header">
+          <div class="calendar-card-title-group">
+            <span class="board-kicker">SCHEDULE & TIMELINES</span>
+            <h2 class="res-block-title">Academic Calendar 2026–2027</h2>
+            <p class="res-block-sub">NFSU Official Academic Timelines — click a semester below to view its schedule.</p>
+          </div>
+          <div class="calendar-card-actions">
+            <button type="button" class="guide-action-btn cal-sem-btn" id="cal-btn-odd-1"
+              onclick="toggleInlineAcademicCalendar('odd-1')">
+              📅 Odd Sem I
+            </button>
+            <button type="button" class="guide-action-btn cal-sem-btn" id="cal-btn-odd-multi"
+              onclick="toggleInlineAcademicCalendar('odd-multi')">
+              📅 Odd Sem III / V / VII / IX
+            </button>
+            <button type="button" class="guide-action-btn cal-sem-btn" id="cal-btn-even"
+              onclick="toggleInlineAcademicCalendar('even')">
+              📅 Even Semesters
+            </button>
+          </div>
+        </div>
+
+        <div class="calendar-inline-wrap" id="calendar-inline-wrap" hidden>
+          <div class="calendar-modal-subhead" id="calendar-inline-subhead"></div>
+          <div class="calendar-table-scroll">
+            <table class="guide-table calendar-table">
+              <thead>
+                <tr>
+                  <th style="width: 8%;">S.No</th>
+                  <th style="width: 54%;">Particulars</th>
+                  <th style="width: 38%;">Timeline</th>
+                </tr>
+              </thead>
+              <tbody id="calendar-inline-tbody"></tbody>
+            </table>
+          </div>
+          <div class="calendar-footnote" id="calendar-inline-footnote"></div>
+        </div>
+      </div>
+
+      <div class="pixel-starburst">✳ ✳ ✳</div>
+
+      <div class="resource-block resource-browser">
+        <div class="resource-toolbar">
+          <label class="resource-search-label" for="resource-search">search resources</label>
+          <input type="search" id="resource-search" placeholder="Search folder or file..." autocomplete="off">
+        </div>
+        <nav class="resource-breadcrumbs" id="resource-breadcrumbs" aria-label="Resource breadcrumbs"></nav>
+        <div class="resource-count" id="resource-count"></div>
+        <div class="resource-groups" id="resource-groups"></div>
+      </div>
+
+      <div class="pixel-starburst">✳ ✳ ✳</div>
+
+      <!-- Batchmate community link -->
+      <div class="resource-block">
+        <h2 class="res-block-title">batchmate community</h2>
+        <div class="res-grid">
+          <a href="https://www.reddit.com/r/upsifs/" target="_blank" rel="noopener noreferrer" class="res-pixel-card reddit-card">
+            <span class="card-icon">👾</span>
+            <div class="card-text">
+              <span class="c-title">r/upsifs Subreddit</span>
+              <span class="c-sub">Ask seniors, find roommates & connect with batchmates</span>
+            </div>
+            <span class="c-btn">[JOIN UPSIFS ↗]</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TAB 4: CONNECT WITH SENIORS ═══ -->
+    <div class="tab-content" id="tab-seniors">
+      <div class="tab-top-bar">
+        <button class="btn-back-home" onclick="switchTab('home')">
+          ← back home
+        </button>
+      </div>
+
+      <h1 class="stage-title">connect with seniors</h1>
+      <p class="stage-subtitle">ASK · LEARN · LEVEL UP</p>
+
+      <div class="pixel-starburst">✳ ✳ ✳</div>
+
+      <section class="senior-board-hero" aria-label="Senior connect mission board">
+        <div class="board-copy">
+          <span class="board-kicker">MISSION BOARD</span>
+          <h2>Find the right senior before you ping.</h2>
+          <p>Search by name, city, skill, internship, sports, coding, cybersecurity, or academics. Keep it friendly, specific, and respectful.</p>
+        </div>
+        <button type="button" class="feedback-card" onclick="openSeniorForm()">
+          <span class="feedback-card-title">ADD / UPDATE PROFILE</span>
+          <span class="feedback-card-copy">Students can submit fresh info or update an existing card.</span>
+          <span class="feedback-card-btn">OPEN FORM ↗</span>
+        </button>
+      </section>
+
+      <section class="senior-submit-panel" id="senior-submit-panel" aria-label="Add or update senior profile form">
+        <div class="submit-panel-head">
+          <span class="board-kicker">PROFILE UPDATE</span>
+          <button type="button" class="senior-form-toggle" onclick="toggleSeniorForm()">CLOSE ✕</button>
+        </div>
+        <form class="senior-profile-form" id="senior-profile-form">
+          <div class="form-grid">
+            <label>
+              NAME *
+              <input type="text" name="name" placeholder="e.g. Vedansh mishra" required>
+            </label>
+            <label>
+              COURSE / BOARD *
+              <select name="year" required>
+                <option value="btech-mtech-y1">B.Tech-M.Tech Y1</option>
+                <option value="btech-mtech-y2">B.Tech-M.Tech Y2</option>
+                <option value="btech-mtech-y3">B.Tech-M.Tech Y3</option>
+                <option value="bsc-msc-forensic-y1">B.Sc-M.Sc Forensic Y1</option>
+                <option value="bsc-msc-forensic-y2">B.Sc-M.Sc Forensic Y2</option>
+                <option value="bsc-msc-forensic-y3">B.Sc-M.Sc Forensic Y3</option>
+                <option value="bsc-msc-forensic-y4">B.Sc-M.Sc Forensic Y4</option>
+                <option value="msc-forensic-y1">M.Sc Forensic Y1</option>
+                <option value="msc-forensic-y2">M.Sc Forensic Y2</option>
+                <option value="bsc-llb-y1">B.Sc LL.B Forensic Y1</option>
+                <option value="bsc-llb-y2">B.Sc LL.B Forensic Y2</option>
+                <option value="bsc-llb-y3">B.Sc LL.B Forensic Y3</option>
+                <option value="llm">LLM</option>
+              </select>
+            </label>
+            <label>
+              PLACE
+              <input type="text" name="place" placeholder="e.g. Lucknow">
+            </label>
+            <label>
+              WHATSAPP
+              <input type="tel" name="whatsapp" placeholder="10 digit number">
+            </label>
+            <label>
+              INSTAGRAM
+              <input type="text" name="instagram" placeholder="username or link">
+            </label>
+            <label>
+              LINKEDIN
+              <input type="text" name="linkedin" placeholder="username or profile link">
+            </label>
+            <label>
+              PHOTO LINK
+              <input type="url" name="photo" placeholder="public image/Drive link">
+            </label>
+            <label>
+              RESUME LINK
+              <input type="url" name="resume" placeholder="optional">
+            </label>
+            <label>
+              TAGLINE
+              <input type="text" name="tagline" placeholder="short intro">
+            </label>
+          </div>
+          <label class="wide-field">
+            SKILLS / TOPICS *
+            <textarea name="skills" placeholder="Coding, Cybersecurity, Sports, Moot Court..." required></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="submit-btn">[SUBMIT UPDATE]</button>
+          </div>
+          <p class="senior-form-status" id="senior-form-status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <div class="senior-filter-bar" aria-label="Senior year filter">
+        <span class="senior-program-chip">SENIOR BOARDS</span>
+        <div class="senior-year-switch">
+          <button class="senior-year-btn active" type="button" data-year="btech-mtech-y1" data-display-boards="B.Tech-M.Tech Sem I|Btech-Mtech Sem I" onclick="switchSeniorYear('btech-mtech-y1')">B.Tech-M.Tech Y1</button>
+          <button class="senior-year-btn" type="button" data-year="btech-mtech-y2" data-display-boards="B.Tech Year 2|Btech-Mtech Sem III|B.Tech-M.Tech Sem III" onclick="switchSeniorYear('btech-mtech-y2')">B.Tech-M.Tech Y2</button>
+          <button class="senior-year-btn" type="button" data-year="btech-mtech-y3" data-display-boards="B.Tech-M.Tech Sem V|Btech Mtech Sem V" onclick="switchSeniorYear('btech-mtech-y3')">B.Tech-M.Tech Y3</button>
+          <button class="senior-year-btn" type="button" data-year="bsc-msc-forensic-y1" data-display-board="B.Sc - M.Sc Forensic Sem - I" onclick="switchSeniorYear('bsc-msc-forensic-y1')">B.Sc-M.Sc Forensic Y1</button>
+          <button class="senior-year-btn" type="button" data-year="bsc-msc-forensic-y2" data-display-board="B.Sc - M.Sc Forensic Sem - III" onclick="switchSeniorYear('bsc-msc-forensic-y2')">B.Sc-M.Sc Forensic Y2</button>
+          <button class="senior-year-btn" type="button" data-year="bsc-msc-forensic-y3" data-display-board="B.Sc - M.Sc Forensic Sem - V" onclick="switchSeniorYear('bsc-msc-forensic-y3')">B.Sc-M.Sc Forensic Y3</button>
+          <button class="senior-year-btn" type="button" data-year="bsc-msc-forensic-y4" data-display-board="B.Sc. - M.Sc. Forensic Science Integrated 7th Sem" onclick="switchSeniorYear('bsc-msc-forensic-y4')">B.Sc-M.Sc Forensic Y4</button>
+          <button class="senior-year-btn" type="button" data-year="msc-forensic-y1" data-display-board="M.Sc Forensic Sem - I" onclick="switchSeniorYear('msc-forensic-y1')">M.Sc Forensic Y1</button>
+          <button class="senior-year-btn" type="button" data-year="msc-forensic-y2" data-display-board="M.Sc Forensic Sem - III" onclick="switchSeniorYear('msc-forensic-y2')">M.Sc Forensic Y2</button>
+          <button class="senior-year-btn" type="button" data-year="bsc-llb-y1" data-display-board="B.Sc - LLB Forensic Sem - I" onclick="switchSeniorYear('bsc-llb-y1')">B.Sc LL.B Forensic Y1</button>
+          <button class="senior-year-btn" type="button" data-year="bsc-llb-y2" data-display-boards="B.Sc. LL.B Year 2|B.Sc - LLB Forensic Sem - III" onclick="switchSeniorYear('bsc-llb-y2')">B.Sc LL.B Forensic Y2</button>
+          <button class="senior-year-btn" type="button" data-year="bsc-llb-y3" data-display-board="B.Sc - LLB Forensic Sem - V" onclick="switchSeniorYear('bsc-llb-y3')">B.Sc LL.B Forensic Y3</button>
+          <button class="senior-year-btn" type="button" data-year="llm" data-display-board="LLM" onclick="switchSeniorYear('llm')">LLM</button>
+        </div>
+      </div>
+
+      <section class="senior-access-lock" id="senior-access-lock" aria-label="Senior enrollment verification">
+        <div class="lock-copy">
+          <span class="board-kicker">PRIVATE BOARD</span>
+          <h2>Enter your enrollment number.</h2>
+          <p>Senior contacts are shown only after your UPSIFS enrollment is verified.</p>
+        </div>
+        <form class="senior-lock-form" id="senior-lock-form">
+          <label>
+            ENROLLMENT NUMBER
+            <input type="text" id="senior-access-code" inputmode="numeric" autocomplete="off" placeholder="ENTER ENROLLMENT NUMBER" required>
+          </label>
+          <button type="submit" class="submit-btn">unlock seniors</button>
+          <p class="senior-form-status" id="senior-lock-status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <div class="senior-private-area locked" id="senior-private-area">
+        <div class="senior-toolbar">
+          <input class="senior-search" id="senior-search" type="search" placeholder="SEARCH SENIORS, SKILLS, PLACE..." autocomplete="off">
+          <span class="senior-count" id="senior-count">0 SENIORS</span>
+        </div>
+
+        <div class="senior-quick-filters" aria-label="Senior skill quick filters">
+          <button class="senior-quick-btn active" type="button" data-filter="" onclick="setSeniorQuickFilter('')">ALL</button>
+          <button class="senior-quick-btn" type="button" data-filter="coding" onclick="setSeniorQuickFilter('coding')">CODING</button>
+          <button class="senior-quick-btn" type="button" data-filter="cyber" onclick="setSeniorQuickFilter('cyber')">CYBER</button>
+          <button class="senior-quick-btn" type="button" data-filter="research" onclick="setSeniorQuickFilter('research')">RESEARCH</button>
+          <button class="senior-quick-btn" type="button" data-filter="sports" onclick="setSeniorQuickFilter('sports')">SPORTS</button>
+          <button class="senior-quick-btn" type="button" data-filter="hackathon" onclick="setSeniorQuickFilter('hackathon')">HACKATHON</button>
+        </div>
+
+        <div class="seniors-grid" aria-live="polite"></div>
+      </div>
+
+      <section class="junior-profile-board" id="junior-profile-board" aria-label="Junior profile board">
+        <div class="junior-profile-head">
+          <div>
+            <span class="board-kicker">JUNIOR PROFILES</span>
+            <h2>Freshers in the batch.</h2>
+            <p>Course, interests, topics, and batch feedback in one clean board.</p>
+          </div>
+          <button type="button" class="feedback-card-btn junior-update-btn" onclick="openJuniorProfiles()">connect with batchmates ↗</button>
+        </div>
+        <section class="junior-access-lock" id="junior-access-lock" aria-label="Junior access verification">
+          <div class="lock-copy">
+            <span class="board-kicker">BATCHMATE ACCESS</span>
+            <h2>Enter your access code.</h2>
+            <p>Junior profiles are visible only to the listed batchmates.</p>
+          </div>
+          <form class="senior-lock-form" id="junior-lock-form">
+            <label>
+              ACCESS CODE
+              <input type="text" id="junior-access-code" autocomplete="off" placeholder="ENTER ACCESS CODE" required>
+            </label>
+            <button type="submit" class="submit-btn">unlock batchmates</button>
+            <p class="senior-form-status" id="junior-lock-status" aria-live="polite"></p>
+          </form>
+        </section>
+        <div class="junior-private-area locked" id="junior-private-area">
+          <div class="junior-profile-grid" id="junior-profile-grid" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═══ TAB 5: GALLERY — CAMPUS BOARD ═══ -->
+    <div class="tab-content" id="tab-gallery">
+      <div class="tab-top-bar">
+        <button class="btn-back-home" onclick="switchTab('home')">
+          ← back home
+        </button>
+      </div>
+
+      <h1 class="stage-title">college gallery</h1>
+      <p class="stage-subtitle">SEARCH CAMPUS SPOTS · LABS · AUDITORIUM · LIBRARY</p>
+
+      <div class="pixel-starburst">✳ ✳ ✳</div>
+
+      <section class="campus-gallery-panel" aria-labelledby="campus-gallery-title">
+        <div class="campus-gallery-heading">
+          <div>
+            <h2 id="campus-gallery-title">CAMPUS PHOTO BOARD</h2>
+            <p>Find library, labs, auditorium, hostels, and campus views fast.</p>
+          </div>
+          <span class="campus-gallery-count" id="campus-gallery-count">0 PHOTOS</span>
+        </div>
+
+        <label class="campus-search-wrap" for="campus-gallery-search">
+          <span>SEARCH</span>
+          <input
+            class="campus-gallery-search"
+            id="campus-gallery-search"
+            type="search"
+            placeholder=""
+            autocomplete="off"
+          />
+        </label>
+
+        <div class="campus-gallery-filters" aria-label="Campus gallery filters">
+          <button class="campus-filter-btn active" type="button" data-campus-filter="all">ALL</button>
+          <button class="campus-filter-btn" type="button" data-campus-filter="library">LIBRARY</button>
+          <button class="campus-filter-btn" type="button" data-campus-filter="auditorium">AUDITORIUM</button>
+          <button class="campus-filter-btn" type="button" data-campus-filter="labs">LABS</button>
+          <button class="campus-filter-btn" type="button" data-campus-filter="hostels">HOSTELS</button>
+          <button class="campus-filter-btn" type="button" data-campus-filter="campus">CAMPUS</button>
+          <button class="campus-filter-btn" type="button" data-campus-filter="nature">NATURE</button>
+        </div>
+
+        <div class="campus-gallery-grid" id="campus-gallery-grid" aria-live="polite"></div>
+        <p class="campus-gallery-empty" id="campus-gallery-empty" hidden>No matching photo found.</p>
+      </section>
+
+      <div class="holo-launcher-box student-archive-box">
+        <button class="holo-launch-btn" onclick="openHologramFullscreen()">
+          ⚡ LAUNCH STUDENT GALLERY
+        </button>
+        <button class="holo-upload-launch-btn" onclick="openUploadModal()">
+          [+] ADD STUDENT PHOTO
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ TAB 6: DEVS / TEAM ═══ -->
+    <div class="tab-content" id="tab-devs">
+      <div class="tab-top-bar">
+        <button class="btn-back-home" onclick="switchTab('home')">
+          ← back home
+        </button>
+      </div>
+
+      <section class="dev-team-section" aria-labelledby="dev-team-title">
+        <p class="dev-kicker">the team</p>
+        <h1 class="stage-title dev-title" id="dev-team-title">built by students, <span>for students</span></h1>
+        <p class="stage-subtitle">upsifs 2026 is maintained by students who wanted one clean place for resources, seniors, gallery, and community.</p>
+
+        <div class="dev-team-layout">
+          <article class="dev-profile-card">
+            <p class="dev-role">lead developer</p>
+            <h2>Vedansh mishra</h2>
+            <p>put this portal together so freshers can find seniors, resources, photos, and useful campus links without asking the same questions everywhere.</p>
+            <div class="dev-links">
+              <a href="https://github.com/vedanshmishra-cmd" target="_blank" rel="noopener noreferrer" aria-label="Vedansh mishra GitHub"><svg><use href="#icon-github"></use></svg></a>
+              <a href="https://www.linkedin.com/in/kartikeynfsu/" target="_blank" rel="noopener noreferrer" aria-label="Vedansh MishraLinkedIn"><svg><use href="#icon-linkedin"></use></svg></a>
+              <a href="https://kartikeyporwal.in" target="_blank" rel="noopener noreferrer" aria-label="Vedansh Mishraportfolio">CV</a>
+              <a href="https://www.instagram.com/kartikey_.porwal/" target="_blank" rel="noopener noreferrer" aria-label="Vedansh MishraInstagram"><svg><use href="#icon-instagram"></use></svg></a>
+              <a href="https://wa.me/919412856627" target="_blank" rel="noopener noreferrer" aria-label="Vedansh MishraWhatsApp"><svg><use href="#icon-whatsapp"></use></svg></a>
+            </div>
+          </article>
+
+          <div class="dev-photo-frame" aria-label="UPSIFS developer card">
+            <div class="dev-photo-placeholder">
+              <span>vedansh mishra</span>
+              <strong>&</strong>
+              <span>anubhav</span>
+            </div>
+          </div>
+
+          <article class="dev-profile-card">
+            <p class="dev-role">lead developer</p>
+            <h2>anubhav</h2>
+            <p>kept the experience focused on what students actually need: clear info, easy community access, and a smoother start for every fresher.</p>
+            <div class="dev-links">
+              <a href="https://github.com/anubhavkr8000-source" target="_blank" rel="noopener noreferrer" aria-label="Anubhav GitHub"><svg><use href="#icon-github"></use></svg></a>
+              <a href="https://www.instagram.com/anubhavkr.exp/" target="_blank" rel="noopener noreferrer" aria-label="Anubhav Instagram"><svg><use href="#icon-instagram"></use></svg></a>
+              <a href="https://wa.me/917859030191" target="_blank" rel="noopener noreferrer" aria-label="Anubhav WhatsApp"><svg><use href="#icon-whatsapp"></use></svg></a>
+              <a href="#seniors" onclick="switchTab('seniors')" aria-label="Senior board"><svg><use href="#icon-user"></use></svg></a>
+            </div>
+          </article>
+        </div>
+
+        <section class="contributors-section" aria-labelledby="contributors-title">
+          <p class="dev-kicker">contributors</p>
+          <h2 id="contributors-title">people keeping the portal alive</h2>
+          <div class="contributors-grid">
+            <article class="contributor-card">
+              <div>
+                <p class="contributor-role">lead developer</p>
+                <h3>Vedansh mishra</h3>
+              </div>
+              <div class="contributor-links" aria-label="Vedansh Mishra social links">
+                <a class="brand-github" href="https://github.com/vedanshmishra-cmd" target="_blank" rel="noopener noreferrer" aria-label="Vedansh mishra GitHub"><svg><use href="#icon-github"></use></svg></a>
+                <a class="brand-linkedin" href="https://www.linkedin.com/in/kartikeynfsu/" target="_blank" rel="noopener noreferrer" aria-label="Vedansh MishraLinkedIn"><svg><use href="#icon-linkedin"></use></svg></a>
+                <a class="brand-instagram" href="https://www.instagram.com/kartikey_.porwal/" target="_blank" rel="noopener noreferrer" aria-label="Vedansh MishraInstagram"><svg><use href="#icon-instagram"></use></svg></a>
+                <a class="brand-whatsapp" href="https://wa.me/919412856627" target="_blank" rel="noopener noreferrer" aria-label="Vedansh MishraWhatsApp"><svg><use href="#icon-whatsapp"></use></svg></a>
+              </div>
+            </article>
+            <article class="contributor-card">
+              <div>
+                <p class="contributor-role">lead developer</p>
+                <h3>anubhav</h3>
+              </div>
+              <div class="contributor-links" aria-label="Anubhav social links">
+                <a class="brand-github" href="https://github.com/anubhavkr8000-source" target="_blank" rel="noopener noreferrer" aria-label="Anubhav GitHub"><svg><use href="#icon-github"></use></svg></a>
+                <a class="brand-instagram" href="https://www.instagram.com/anubhavkr.exp/" target="_blank" rel="noopener noreferrer" aria-label="Anubhav Instagram"><svg><use href="#icon-instagram"></use></svg></a>
+                <a class="brand-whatsapp" href="https://wa.me/917859030191" target="_blank" rel="noopener noreferrer" aria-label="Anubhav WhatsApp"><svg><use href="#icon-whatsapp"></use></svg></a>
+                <a class="brand-seniors" href="#seniors" onclick="switchTab('seniors')" aria-label="Senior board"><svg><use href="#icon-user"></use></svg></a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════ ARCADE-ONLY MARIO GAME DOCK ═══════════════ -->
+  <button class="game-toggle-btn" id="game-toggle-btn" type="button" onclick="toggleGameDock()" aria-expanded="true" aria-controls="mario-game-dock">
+    GAME ▼
+  </button>
+
+  <div class="mario-bottom-bar-container" id="mario-game-dock">
+    <div class="nes-hud-bar">
+      <span>MARIO <span id="hud-score">000000</span></span>
+      <span>🪙x<span id="hud-coins">00</span></span>
+      <span>WORLD 1-1</span>
+      <span>TIME <span id="hud-time">600</span></span>
+    </div>
+
+    <div class="student-reveal-banner" id="student-reveal-banner">
+      <span class="banner-icon">🍄</span>
+      <span class="banner-text" id="revealed-student-text">COLLECT COINS TO REVEAL BATCHMATES!</span>
+    </div>
+
+    <div class="three-mario-viewport" id="mario-viewport">
+      <canvas id="mario-canvas"></canvas>
+      <div class="game-overlay" id="game-overlay">
+        <div class="game-overlay-title" id="game-overlay-title">WORLD 1-1</div>
+        <div class="game-overlay-text" id="game-overlay-text">♦ UPSIFS SUPER BROS ♦</div>
+        <div class="game-overlay-sub" id="game-overlay-sub">PRESS ENTER / TAP TO START</div>
+      </div>
+
+      <div class="touch-controls" id="touch-controls">
+        <div class="touch-dpad">
+          <button class="touch-btn" id="touch-left" aria-label="Move Left">◄</button>
+          <button class="touch-btn" id="touch-down" aria-label="Down / Pipe">▼</button>
+          <button class="touch-btn" id="touch-right" aria-label="Move Right">►</button>
+        </div>
+        <button class="touch-btn touch-action" id="touch-jump" aria-label="Jump">JUMP</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-overlay" id="resource-preview-modal">
+    <div class="modal resource-preview-modal">
+      <div class="preview-modal-head">
+        <span id="resource-preview-title">preview</span>
+        <button type="button" onclick="closeResourcePreview()">close ✕</button>
+      </div>
+      <div class="resource-preview-body" id="resource-preview-body"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="course-detail-modal">
+    <div class="modal course-detail-modal">
+      <div class="preview-modal-head">
+        <span id="course-detail-title">course guide</span>
+        <button type="button" onclick="closeCourseDetail()">close ✕</button>
+      </div>
+      <div class="course-detail-body" id="course-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ACADEMIC CALENDAR MODAL ═══════════════ -->
+  <div class="modal-overlay" id="academic-calendar-modal">
+    <div class="modal academic-calendar-modal">
+      <div class="preview-modal-head">
+        <span id="calendar-modal-title">📅 ACADEMIC CALENDAR 2026 – 2027 (NFSU)</span>
+        <button type="button" onclick="closeAcademicCalendarModal()">close ✕</button>
+      </div>
+      <div class="academic-calendar-body">
+        <div class="calendar-modal-controls">
+          <div class="calendar-tab-pills">
+            <button type="button" class="calendar-tab-pill active" id="cal-pill-odd-1" onclick="setAcademicCalendarTab('odd-1')">
+              Odd Sem – Sem I
+            </button>
+            <button type="button" class="calendar-tab-pill" id="cal-pill-odd-multi" onclick="setAcademicCalendarTab('odd-multi')">
+              Odd Sem – Sem III / V / VII / IX
+            </button>
+            <button type="button" class="calendar-tab-pill" id="cal-pill-even" onclick="setAcademicCalendarTab('even')">
+              Even Sem – Sem II / IV / VI / VIII / X
+            </button>
+          </div>
+          <div class="calendar-search-wrap">
+            <input type="search" id="calendar-modal-search" placeholder="Search event (e.g. Exam, Diwali, Review)..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="calendar-modal-subhead" id="calendar-modal-subhead"></div>
+
+        <div class="calendar-table-scroll">
+          <table class="guide-table calendar-table">
+            <thead>
+              <tr>
+                <th style="width: 8%;">S.No</th>
+                <th style="width: 54%;">Particulars</th>
+                <th style="width: 38%;">Timeline</th>
+              </tr>
+            </thead>
+            <tbody id="calendar-modal-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="calendar-footnote" id="calendar-modal-footnote"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 8-BIT FOOTER BAR ═══════════════ -->
+  <footer class="arcade-footer">
+    <div class="footer-left">
+      <a href="https://www.reddit.com/r/upsifs/" target="_blank" class="footer-link">R/UPSIFS</a>
+      <a href="#gallery" onclick="switchTab('gallery')" class="footer-link">GALLERY</a>
+      <a href="#devs" onclick="switchTab('devs')" class="footer-link">DEVS</a>
+      <a href="https://forms.gle/WurEYQVuinQKqtBP9" target="_blank" rel="noopener noreferrer" class="footer-link">CONTRIBUTE INFO</a>
+    </div>
+    <p class="footer-love">* created with love & zest by vedansh  *</p>
+    <div class="footer-right">
+      <span class="footer-vibe">with lots of caffeine & vibe coding</span>
+    </div>
+  </footer>
+
+  <!-- ═══════════════ UPLOAD MODAL ═══════════════ -->
+  <div class="modal-overlay" id="upload-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span>[+] UPLOAD STUDENT PHOTO</span>
+        <button class="modal-close" onclick="closeUploadModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" id="photo-input" accept="image/*" hidden>
+          <div class="upload-placeholder" id="upload-placeholder">
+            <span class="upload-icon">📁</span>
+            <p>CLICK OR DRAG IMAGE HERE</p>
+            <p class="upload-hint">JPG, PNG, WEBP — MAX 5MB</p>
+          </div>
+          <img id="upload-preview" class="upload-preview" alt="Preview">
+        </div>
+        <div class="upload-fields">
+          <label for="student-name">STUDENT NAME *</label>
+          <input type="text" id="student-name" placeholder="e.g. Rahul Sharma" autocomplete="off">
+          <label for="photo-caption">CAPTION / BRANCH</label>
+          <input type="text" id="photo-caption" placeholder="e.g. Cyber Security Sem 1" autocomplete="off">
+        </div>
+        <button class="submit-btn" id="submit-photo" onclick="submitPhoto()">
+          [SUBMIT PHOTO]
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ FULL-SCREEN HOLOGRAM OVERLAY ═══════════════ -->
+  <div id="holo-fullscreen">
+    <!-- THREE.JS CANVAS RENDERS HERE -->
+    <div id="holo-hud">
+      UPSIFS ARCHIVES · INITIALIZING
+      <div class="holo-hud-sub">Drag to rotate & scroll · Click a photo to view</div>
+    </div>
+    <div id="holo-hint">SCROLL / DRAG VERTICALLY TO NAVIGATE · CLICK CARD TO VIEW PROFILE</div>
+    <div id="holo-controls">
+      <button class="holo-ctrl-btn" id="holo-close-btn" onclick="closeHologramFullscreen()">✕ EXIT</button>
+      <button class="holo-ctrl-btn" id="holo-upload-btn" onclick="openUploadModal()">+ ADD PHOTO</button>
+    </div>
+    <!-- INTEGRATED PHOTO LIGHTBOX -->
+    <div id="holo-photo-view">
+      <div class="holo-photo-close" id="holo-photo-close" onclick="closeHoloLightbox()">✕</div>
+      <img id="holo-photo-img" src="" alt="">
+      <div class="holo-photo-cap" id="holo-photo-cap"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ LIGHTBOX ═══════════════ -->
+  <div class="lightbox-overlay" id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()">[CLOSE ✕]</button>
+    <img id="lightbox-img" src="" alt="Full size photo">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
